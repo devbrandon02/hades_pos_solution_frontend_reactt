@@ -19,9 +19,27 @@ export interface UserTable {
   phone: string;
   identificationCard: string;
   IsVerified: boolean;
+  Roles: string[];
 }
 
 export const columnsUserTable: ColumnDef<UserTable>[] = [
+  {
+    accessorKey: "IdentificationCard",
+    header: ({ column }) => {
+      return (
+        <div className="flex items-center font-semibold text-[secondary]">
+          <Button
+            variant="ghost"
+            className="flex items-center justify-center font-bold cursor-pointer"
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          >
+            CEDULA
+            <IconArrowsUpDown className="ml-2 h-4 w-4" />
+          </Button>
+        </div>
+      );
+    },
+  },
   {
     accessorKey: "Name",
     header: ({ column }) => {
@@ -83,28 +101,26 @@ export const columnsUserTable: ColumnDef<UserTable>[] = [
     },
   },
   {
-    accessorKey: "IdentificationCard",
-    header: ({ column }) => {
-      return (
-        <div className="flex items-center font-semibold text-[secondary]">
-          <Button
-            variant="ghost"
-            className="flex items-center justify-center font-bold cursor-pointer"
-            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-          >
-            CEDULA
-            <IconArrowsUpDown className="ml-2 h-4 w-4" />
-          </Button>
-        </div>
+    accessorKey: "Roles",
+    header: () => (
+      <div className="flex items-center font-bold text-[secondary]">ROLES</div>
+    ),
+    cell: ({ row }) => {
+      const roles = row.original.Roles;
+
+      return roles && roles.length > 0 ? (
+        <p className="font-semibold">
+          {roles.map((r: any) => r.Name).join(", ")}
+        </p>
+      ) : (
+        <p className="font-bold uppercase text-gray-400">Sin rol</p>
       );
     },
   },
   {
     accessorKey: "IsVerified",
     header: () => (
-      <div className="flex items-center font-bold text-[secondary]">
-        ESTADO
-      </div>
+      <div className="flex items-center font-bold text-[secondary]">ESTADO</div>
     ),
     cell: ({ row }) =>
       row.original.IsVerified ? (

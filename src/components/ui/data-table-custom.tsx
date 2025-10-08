@@ -92,12 +92,6 @@ export function DataTableCustom<TData, TValue>({
           </TabsTrigger>
           <TabsTrigger value="focus-documents">Focus Documents</TabsTrigger>
         </TabsList>
-        <div className="flex items-center gap-2">
-          <Button variant="default" size="lg">
-            <IconPlus />
-            <span className="hidden lg:inline">Crear usuario</span>
-          </Button>
-        </div>
       </div>
 
       <div className="overflow-hidden rounded-md border">
